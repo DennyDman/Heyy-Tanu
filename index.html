@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanvi ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+  transition: background 0.8s;
+}
+
+/* Flying Emojis */
+.flying-emoji{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.emoji-fly{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:fly 6s linear infinite;
+}
+@keyframes fly{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Pages */
+.page{
+  display:none;
+  text-align:center;
+  width:90%;
+  max-width:450px;
+  background:rgba(255,255,255,0.1);
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+  z-index:1;
+}
+.page.active{display:block;}
+
+h1{margin-bottom:15px;}
+p{margin-bottom:20px;}
+.name{font-size:22px;font-weight:bold;}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#yes{background:white;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:white;position:absolute;}
+
+.buttons{position:relative;height:120px;}
+
+.gif{
+  width:180px;
+  height:180px;
+  border-radius:12px;
+  border:2px solid white;
+  margin:15px auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flying-emoji" id="emojis"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1" style="background:#ffe4e1; color:#ff1e4d;">
+  <div class="heart">❤️</div>
+  <div class="name">Tanvi ❤️</div>
+  <h1>Hello Tanvi 😄</h1>
+  <p>Quick question… will you make today a little more fun? 😏</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😎</button>
+    <button id="no">No 😅</button>
+  </div>
+
+  <img class="gif" src="https://media.giphy.com/media/3o6ZsYiLhhx1gEONH6/giphy.gif">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="heart">💬</div>
+  <h1>Glad you said yes 😁</h1>
+  <p>Don’t worry, I promise it won’t be too cheesy… maybe just a little 😏</p>
+  <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="heart">🤔</div>
+  <h1>So, funny thing…</h1>
+  <p>I realized I don’t have any epic memories with you… yet 😅</p>
+  <p>That’s why today feels perfect to start one!</p>
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="heart">✨</div>
+  <h1>Here’s the plan 😏</h1>
+  <p>💖 Chat with me a bit… it won’t hurt, I promise!</p>
+  <p>💖 Maybe laugh at my terrible jokes</p>
+  <p>💖 And who knows… we might end up making a memory today 😎</p>
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="heart">🎁</div>
+  <h1>Before you go…</h1>
+  <p>Just wanted to say: even if we haven’t talked much, I think you’re awesome 😄</p>
+  <p>So, this is me trying to make the first move 😉</p>
+  <img class="gif" src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif">
+  <button onclick="nextPage(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 - BLACK FINAL PAGE -->
+<div class="page" id="page6" style="background:black;">
+  <div class="heart">🖤</div>
+  <h1>Alright… last page 😎</h1>
+  <p>If you’ve scrolled this far… maybe we can actually chat now? 😏</p>
+  <img class="gif" src="https://media.giphy.com/media/3ohzdIuqJoo8QdKlnW/giphy.gif">
+</div>
+
+<script>
+/* flying emojis */
+const emojis=document.getElementById("emojis");
+const pageEmojis=["❤️","💬","🤔","✨","🎁","🖤"];
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="emoji-fly";
+  const currentPage = document.querySelector(".page.active").id;
+  const idx = parseInt(currentPage.replace("page",""))-1;
+  h.innerHTML=pageEmojis[idx%pageEmojis.length];
+  h.style.left=Math.random()*100+"vw";
+  emojis.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+/* page switch */
+const backgrounds = ["#ff4d6d","#ff8fa3","#6a0dad","#ffb347","#ff5e57","#000000"];
+document.getElementById("yes").onclick=()=>nextPage(2);
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById("page"+n);
+  page.classList.add("active");
+  document.body.style.background=backgrounds[n-1];
+}
+
+/* NO button magic */
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+noBtn.addEventListener("click",()=>{
+  let ns=parseFloat(noBtn.dataset.s||1)*0.85;
+  let ys=parseFloat(yesBtn.dataset.s||1)*1.15;
+  noBtn.dataset.s=ns;
+  yesBtn.dataset.s=ys;
+  noBtn.style.transform=`scale(${ns})`;
+  yesBtn.style.transform=`scale(${ys})`;
+  noBtn.style.left=Math.random()*120+"px";
+  noBtn.style.top=Math.random()*60+"px";
+});
+</script>
+
+</body>
+</html>
